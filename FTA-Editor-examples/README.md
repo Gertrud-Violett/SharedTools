@@ -49,6 +49,10 @@ Example fault trees and an event tree for the FTA Editor article on Makkiblog (i
 > fta_editor.exe quantify pump_3_shared.json
 ```
 
+## ほかの例題
+
+- [`apollo13/`](apollo13/)：アポロ13号の電源喪失を例にした、学習用の故障の木（FTA Editor 1.9.2）。確率はすべて仮の値です。説明はフォルダーの中の README にあります。
+
 ## ライセンス
 
 このリポジトリの LICENSE（MIT）に従います。

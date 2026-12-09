@@ -1,0 +1,54 @@
+{
+  "title": "対比: 同じ部品 2 個の共通原因故障（サーモスタット）",
+  "date": "2026-12-07",
+  "mode": "FTA",
+  "fileFormatVersion": 2,
+  "analysis": {
+    "ccfGroups": [
+      {
+        "id": "ccf_thermostat",
+        "name": "サーモスタット 2 個の共通原因故障",
+        "model": "beta",
+        "beta": 0.1,
+        "alpha": null,
+        "testing": null,
+        "members": [
+          "th1",
+          "th2"
+        ],
+        "source": "学習用の仮の値。出典なし"
+      }
+    ]
+  },
+  "tree": {
+    "id": "root",
+    "name": "2個のサーモスタットがどちらも開かない",
+    "type": "Root",
+    "logicGate": "AND",
+    "probability": 1.0,
+    "notes": "酸素タンク 1 本には 2 つのヒーターがあり、それぞれサーモスタットで保護される（RB 4-2〜4-3）。2 個は同じ部品で、同じ原因（65 V の地上電源での使用）で同時に使えなくなりうる = 共通原因故障（CCF）の例。ここは対比のための小さな例で、事象の木 2 のカスケード（連鎖）とは別。学習用の例題。確率はすべて学習用の仮の値で、出典はない（アポロ13号の部品の故障確率は公表されていない）。実際の設計の評価ではない。構造は事故調査委員会報告書（Review Board Report）の記述をもとにした単純化。",
+    "links": [],
+    "children": [
+      {
+        "id": "th1",
+        "name": "サーモスタット1が開かない（ヒーターが切れない）",
+        "type": "Event",
+        "logicGate": "OR",
+        "probability": 0.01,
+        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。",
+        "links": [],
+        "children": []
+      },
+      {
+        "id": "th2",
+        "name": "サーモスタット2が開かない（ヒーターが切れない）",
+        "type": "Event",
+        "logicGate": "OR",
+        "probability": 0.01,
+        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。",
+        "links": [],
+        "children": []
+      }
+    ]
+  }
+}
