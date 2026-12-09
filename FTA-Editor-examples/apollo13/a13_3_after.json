@@ -1,0 +1,334 @@
+{
+  "title": "アポロ13号 電力系統の故障の木（事故後の追加: 3 つ目の酸素タンクと補助バッテリー）",
+  "date": "2026-12-07",
+  "mode": "FTA",
+  "tree": {
+    "id": "root",
+    "name": "電力が得られない",
+    "type": "Root",
+    "logicGate": "AND",
+    "probability": 1.0,
+    "notes": "燃料電池の電力が届かず、補助バッテリーも使えない。学習用の例題。確率はすべて学習用の仮の値で、出典はない（アポロ13号の部品の故障確率は公表されていない）。実際の設計の評価ではない。構造は事故調査委員会報告書（Review Board Report）の記述をもとにした単純化。",
+    "links": [],
+    "children": [
+      {
+        "id": "fc_power",
+        "name": "燃料電池の電力が主母線に届かない",
+        "type": "Event",
+        "logicGate": "AND",
+        "probability": 1.0,
+        "notes": "3 台の燃料電池すべてが発電できないと、機械船（SM）の主母線に燃料電池の電力が届かない（事故調査委員会の木 F-116 と同じ形）。学習用の例題。確率はすべて学習用の仮の値で、出典はない（アポロ13号の部品の故障確率は公表されていない）。実際の設計の評価ではない。構造は事故調査委員会報告書（Review Board Report）の記述をもとにした単純化。",
+        "links": [],
+        "children": [
+          {
+            "id": "fc1",
+            "name": "燃料電池1が発電できない",
+            "type": "Event",
+            "logicGate": "OR",
+            "probability": 1.0,
+            "notes": "本体の故障・酸素の弁が閉じる・酸素が来ない・水素が来ない、のどれか 1 つで発電できなくなる。",
+            "links": [],
+            "children": [
+              {
+                "id": "fc1_body",
+                "name": "燃料電池1 本体の故障",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 0.01,
+                "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。",
+                "links": [],
+                "children": []
+              },
+              {
+                "id": "fc1_valve_g",
+                "name": "燃料電池1の酸素の弁が閉じる",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 1.0,
+                "notes": "",
+                "links": [],
+                "children": [
+                  {
+                    "id": "fc1_valve",
+                    "name": "燃料電池1の酸素の弁の故障（単独）",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 0.001,
+                    "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。ソレノイド弁が単独で閉じる故障。",
+                    "links": [],
+                    "children": []
+                  },
+                  {
+                    "id": "shock",
+                    "name": "破裂の衝撃で酸素の弁が閉じる",
+                    "type": "Event",
+                    "logicGate": "AND",
+                    "probability": 1.0,
+                    "notes": "酸素タンク2の破損 AND 条件（衝撃で弁が閉じる）。燃料電池1と3が同じこの事象につながる（2 は含まない: RB 4-39）。",
+                    "links": [
+                      {
+                        "target_id": "rupture",
+                        "relation": "AND"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "id": "c_valve",
+                        "name": "衝撃で弁が閉じる",
+                        "type": "Event",
+                        "logicGate": "OR",
+                        "probability": 1.0,
+                        "notes": "単位: 条件付き確率（仮）。1 = 破損が起きれば必ず弁が閉じる。出典: 学習用の仮の値。出典なし。条件付き事象。RB 4-39: 破裂の衝撃で「燃料電池 3 台のうち 2 台の酸素の弁が閉じた」。燃料電池1と3の弁が同時に閉じると置いた（同じ 1 つの事象）。",
+                        "links": [],
+                        "children": [],
+                        "eventKind": "conditioning"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "o2sup",
+                "name": "酸素が供給されない",
+                "type": "Event",
+                "logicGate": "AND",
+                "probability": 1.0,
+                "notes": "すべての酸素タンクの系統を失うと、3 台の燃料電池すべてに酸素が来ない。共有の事象: 3 台の燃料電池がどれもこの事象につながる（ここが本体。ほかの燃料電池からは点線のリンク）。",
+                "links": [],
+                "children": [
+                  {
+                    "id": "o2t1",
+                    "name": "酸素タンク1の系統を失う",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 1.0,
+                    "notes": "独立の故障か、タンク2の破損に巻き込まれる（RB 4-43、推定）。",
+                    "links": [],
+                    "children": [
+                      {
+                        "id": "o2t1_other",
+                        "name": "酸素タンク1の系統の故障（ほかの原因）",
+                        "type": "Event",
+                        "logicGate": "OR",
+                        "probability": 0.001,
+                        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。事象の木 1 の「酸素タンク1の系統を失う」と同じ値。",
+                        "links": [],
+                        "children": []
+                      },
+                      {
+                        "id": "dmg_t1",
+                        "name": "破損が隣のタンク1の系統を傷める",
+                        "type": "Event",
+                        "logicGate": "AND",
+                        "probability": 1.0,
+                        "notes": "酸素タンク2の破損 AND 条件（隣のタンク1の配管か弁を傷める）。",
+                        "links": [
+                          {
+                            "target_id": "rupture",
+                            "relation": "AND"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "id": "c_tank1",
+                            "name": "隣のタンク1の配管か弁を傷める",
+                            "type": "Event",
+                            "logicGate": "OR",
+                            "probability": 1.0,
+                            "notes": "単位: 条件付き確率（仮）。1 = 破損が起きれば必ずタンク1も傷む。出典: 学習用の仮の値。出典なし。条件付き事象（確率が 1 の場合は「破損が起きたら必ず」）。What-if / 掃引で動かす。RB 4-43: タンク1の機能喪失はタンク2の系統の故障によるものと「推定（presumed）」。仕組みは確定していない（App D D-77）。",
+                            "links": [],
+                            "children": [],
+                            "eventKind": "conditioning"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "o2t2",
+                    "name": "酸素タンク2の系統を失う",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 1.0,
+                    "notes": "独立の故障か、棚の中での破裂。破裂した時点でこの系統は失われる。",
+                    "links": [],
+                    "children": [
+                      {
+                        "id": "o2t2_other",
+                        "name": "酸素タンク2の系統の故障（ほかの原因）",
+                        "type": "Event",
+                        "logicGate": "OR",
+                        "probability": 0.001,
+                        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。事象の木 1 の「酸素タンク2の系統を失う」と同じ値。破損は別に数える。",
+                        "links": [],
+                        "children": []
+                      },
+                      {
+                        "id": "rupture",
+                        "name": "酸素タンク2の破損（棚の中での破裂）",
+                        "type": "Event",
+                        "logicGate": "OR",
+                        "probability": 0.0001,
+                        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。1970-04-13/14 に起きたこと。事故調査委員会報告書 RB 4-36〜4-39（破裂の仕組みは「最も可能性が高い」とされる推定）。この事象は酸素タンク2の系統・燃料電池1と3の酸素の弁・酸素タンク1の系統の 3 か所に効く（本体はここ、ほかからは点線のリンク）。",
+                        "links": [],
+                        "children": [],
+                        "eventKind": "basic"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "o2t3",
+                    "name": "酸素タンク3の系統を失う",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 0.001,
+                    "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。アポロ14号以降に追加された 3 つ目のタンク（MR 14-3）。置き場所と、タンク2の破損から切り離されているかは未確認のため、ここでは独立の事象として置く。",
+                    "links": [],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "h2sup",
+                "name": "水素が供給されない",
+                "type": "Event",
+                "logicGate": "AND",
+                "probability": 1.0,
+                "notes": "水素タンクの 2 系統とも失うと、3 台の燃料電池すべてに水素が来ない。共有の事象: 3 台の燃料電池がどれもこの事象につながる（ここが本体。ほかの燃料電池からは点線のリンク）。",
+                "links": [],
+                "children": [
+                  {
+                    "id": "h2t1",
+                    "name": "水素タンク1の系統を失う",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 0.001,
+                    "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。タンク・配管・弁をひとまとめにした 1 系統。",
+                    "links": [],
+                    "children": []
+                  },
+                  {
+                    "id": "h2t2",
+                    "name": "水素タンク2の系統を失う",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 0.001,
+                    "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。タンク・配管・弁をひとまとめにした 1 系統。",
+                    "links": [],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fc2",
+            "name": "燃料電池2が発電できない",
+            "type": "Event",
+            "logicGate": "OR",
+            "probability": 1.0,
+            "notes": "本体の故障・酸素の弁が閉じる・酸素が来ない・水素が来ない、のどれか 1 つで発電できなくなる。",
+            "links": [
+              {
+                "target_id": "o2sup",
+                "relation": "OR"
+              },
+              {
+                "target_id": "h2sup",
+                "relation": "OR"
+              }
+            ],
+            "children": [
+              {
+                "id": "fc2_body",
+                "name": "燃料電池2 本体の故障",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 0.01,
+                "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。",
+                "links": [],
+                "children": []
+              },
+              {
+                "id": "fc2_valve",
+                "name": "燃料電池2の酸素の弁が閉じる",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 0.001,
+                "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。ソレノイド弁が単独で閉じる故障。",
+                "links": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "fc3",
+            "name": "燃料電池3が発電できない",
+            "type": "Event",
+            "logicGate": "OR",
+            "probability": 1.0,
+            "notes": "本体の故障・酸素の弁が閉じる・酸素が来ない・水素が来ない、のどれか 1 つで発電できなくなる。",
+            "links": [
+              {
+                "target_id": "o2sup",
+                "relation": "OR"
+              },
+              {
+                "target_id": "h2sup",
+                "relation": "OR"
+              }
+            ],
+            "children": [
+              {
+                "id": "fc3_body",
+                "name": "燃料電池3 本体の故障",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 0.01,
+                "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。",
+                "links": [],
+                "children": []
+              },
+              {
+                "id": "fc3_valve_g",
+                "name": "燃料電池3の酸素の弁が閉じる",
+                "type": "Event",
+                "logicGate": "OR",
+                "probability": 1.0,
+                "notes": "",
+                "links": [
+                  {
+                    "target_id": "shock",
+                    "relation": "OR"
+                  }
+                ],
+                "children": [
+                  {
+                    "id": "fc3_valve",
+                    "name": "燃料電池3の酸素の弁の故障（単独）",
+                    "type": "Event",
+                    "logicGate": "OR",
+                    "probability": 0.001,
+                    "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。ソレノイド弁が単独で閉じる故障。",
+                    "links": [],
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aux_battery",
+        "name": "補助バッテリーも使えない",
+        "type": "Event",
+        "logicGate": "OR",
+        "probability": 0.01,
+        "notes": "単位: 1 ミッションあたりの確率（仮）。出典: 学習用の仮の値。出典なし。事故後に追加された 400 Ah の補助バッテリー（NASA TN D-7609 p.10）。置き場所・燃料電池の失敗と独立かどうかは未確認のため、独立の事象として置く。",
+        "links": [],
+        "children": []
+      }
+    ]
+  }
+}
